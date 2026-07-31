@@ -1,0 +1,6 @@
+{
+  "name": "SIKADOMAS - Kelurahan Kadomas",
+  "description": "Aplikasi Sistem Informasi & Manajemen Arsip Administrasi Kelurahan Kadomas",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

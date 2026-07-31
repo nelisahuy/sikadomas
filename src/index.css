@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-success: #2DCE89;
+  --color-warning: #FB6340;
+  --color-info: #11CDEF;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --background: #F8F9FA;
+    --foreground: #344767;
+    --card: #FFFFFF;
+    --card-foreground: #344767;
+    --border: #e9ecef;
+    --input: #d2d6da;
+    --primary: #5E72E4;
+    --primary-foreground: #ffffff;
+    --muted: #f8f9fa;
+    --muted-foreground: #67748e;
+    --accent: #5e72e41a;
+    --accent-foreground: #5E72E4;
+  }
+  
+  .dark {
+    --background: #1a1e29;
+    --foreground: #ffffff;
+    --card: #1f283e;
+    --card-foreground: #ffffff;
+    --border: #2b354e;
+    --input: #2b354e;
+    --primary: #5E72E4;
+    --primary-foreground: #ffffff;
+    --muted: #1a1e29;
+    --muted-foreground: #a0aec0;
+    --accent: #5e72e433;
+    --accent-foreground: #ffffff;
+  }
+}
+
+@layer utilities {
+  .soft-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+  .soft-shadow-lg {
+    box-shadow: 0 20px 27px 0 rgba(0, 0, 0, 0.05);
+  }
+  .soft-card {
+    background-color: var(--card); color: var(--card-foreground); border-radius: 1rem; box-shadow: 0 20px 27px 0 rgba(0, 0, 0, 0.05); border: 0;
+  }
+  .soft-input {
+    background-color: transparent; border: 1px solid var(--input); border-radius: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; transition: all 0.2s;
+  }
+  .soft-button {
+    background: linear-gradient(310deg, var(--primary), #825ee4); color: white; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); transition: all 0.2s; font-weight: 600;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm;
+  }
+  
+  body * {
+    visibility: hidden;
+  }
+  
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  
+  #print-area {
+    width: 100%;
+    background: white;
+    font-family: Arial, sans-serif !important;
+    font-size: 12pt !important;
+    color: black !important;
+  }
+
+  /* Sembunyikan elemen interaktif di dalam print-area */
+  #print-area button,
+  #print-area input,
+  #print-area select,
+  #print-area textarea,
+  #print-area [role="dialog"],
+  #print-area .fixed,
+  #print-area .sticky,
+  #print-area form,
+  .no-print {
+    display: none !important;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
